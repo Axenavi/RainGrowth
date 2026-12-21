@@ -1,0 +1,15 @@
+# How much faster crops grow while rain falls on them. 1.5 = 50% faster, 2.0 = twice as fast.
+growth-multiplier: 1.5
+
+# Crops that are affected. Only crops that grow in stages work here.
+crops:
+  - wheat
+  - carrots
+  - potatoes
+  - beetroots
+  - melon_stem
+  - pumpkin_stem
+  - sweet_berry_bush
+
+# Worlds where this is turned off.
+disabled-worlds: []

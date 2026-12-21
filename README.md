@@ -1,0 +1,35 @@
+# RainGrowth
+
+A Paper plugin that makes crops grow faster while rain falls on them.
+
+## How it works
+
+Each time a crop grows naturally in the rain, it has a chance to grow an extra stage. Nothing is scanned, so it adds almost no work for the server.
+
+The crop needs open sky above it and must be in a biome where it rains. Snow does not count, and bone meal works as normal.
+
+## Requirements
+
+- Paper 1.21.4 or newer (tested on 1.21.4, 26.3 and 26.4.1)
+- Java 21 for Paper 1.21, or Java 25 for Paper 26
+
+## Install
+
+1. Copy `RainGrowth-1.0.0.jar` into your server's `plugins` folder.
+2. Restart the server.
+
+To build it yourself, run `mvn package`. The jar is created in `target`.
+
+## Configuration
+
+Edit `plugins/RainGrowth/config.yml`, then restart the server:
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `growth-multiplier` | `1.5` | Growth speed in the rain. `1.5` is 50% faster and `2.0` is twice as fast. |
+| `crops` | wheat, carrots, potatoes, beetroots, melon and pumpkin stems, sweet berries | Crops that are affected. Only crops that grow in stages work. |
+| `disabled-worlds` | none | Worlds where this is turned off. |
+
+## License
+
+[MIT](LICENSE)
