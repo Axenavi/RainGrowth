@@ -1,4 +1,8 @@
+<img src="assets/icon.png" width="128" alt="">
+
 # RainGrowth
+
+[![Build](https://github.com/Axenavi/RainGrowth/actions/workflows/build.yml/badge.svg)](https://github.com/Axenavi/RainGrowth/actions/workflows/build.yml)
 
 A Paper plugin that makes crops grow faster while rain falls on them.
 
@@ -15,11 +19,11 @@ The crop needs open sky above it and must be in a biome where it rains. Snow doe
 
 ## Install
 
-1. Download `RainGrowth-1.0.0.jar` from the [latest release](https://github.com/Axenavi/RainGrowth/releases/latest).
+1. Download the `RainGrowth` jar from the [latest release](https://github.com/Axenavi/RainGrowth/releases/latest).
 2. Copy it into your server's `plugins` folder.
 3. Restart the server.
 
-To build it yourself, run `mvn package`. The jar is created in `target`.
+To build and test it yourself, run `mvn package`. The jar is created in `target`.
 
 ## Configuration
 
@@ -30,6 +34,11 @@ Edit `plugins/RainGrowth/config.yml`, then restart the server:
 | `growth-multiplier` | `1.5` | Growth speed in the rain. `1.5` is 50% faster and `2.0` is twice as fast. |
 | `crops` | wheat, carrots, potatoes, beetroots, melon and pumpkin stems, sweet berries | Crops that are affected. Only crops that grow in stages work. |
 | `disabled-worlds` | none | Worlds where this is turned off. |
+| `check-for-updates` | `true` | Looks for a newer version when the server starts. |
+
+## Update notices
+
+On startup, the plugin looks at this repository's latest release page. If there is a newer version, it says so in the console and to players with `raingrowth.update` (operators by default). It never downloads anything.
 
 ## License
 
