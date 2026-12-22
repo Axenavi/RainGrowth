@@ -1,7 +1,11 @@
 name: RainGrowth
-version: 1.0.0
+version: '${project.version}'
 main: com.axena.raingrowth.RainGrowth
 api-version: '1.21.4'
 author: Axey
 description: Crops grow faster while it rains on them
 website: https://github.com/Axenavi/RainGrowth
+permissions:
+  raingrowth.update:
+    description: Be told about new versions
+    default: op

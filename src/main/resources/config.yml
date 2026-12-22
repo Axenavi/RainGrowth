@@ -13,3 +13,6 @@ crops:
 
 # Worlds where this is turned off.
 disabled-worlds: []
+
+# Look for a newer version when the server starts, and tell admins about it.
+check-for-updates: true

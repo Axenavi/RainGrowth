@@ -34,6 +34,11 @@ public class RainGrowth extends JavaPlugin implements Listener {
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        if (getConfig().getBoolean("check-for-updates", true)) {
+            UpdateCheck updates = new UpdateCheck(this, "Axenavi/RainGrowth", "raingrowth.update");
+            Bukkit.getPluginManager().registerEvents(updates, this);
+            updates.start();
+        }
         extraStages = Math.max(0, getConfig().getDouble("growth-multiplier", 1.5) - 1);
         disabledWorlds = new HashSet<>(getConfig().getStringList("disabled-worlds"));
         for (String name : getConfig().getStringList("crops")) {
