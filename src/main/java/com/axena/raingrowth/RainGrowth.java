@@ -1,5 +1,6 @@
 package com.axena.raingrowth;
 
+import org.bstats.bukkit.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.HeightMap;
 import org.bukkit.Material;
@@ -23,6 +24,8 @@ import java.util.concurrent.ThreadLocalRandom;
  */
 public class RainGrowth extends JavaPlugin implements Listener {
 
+    private static final int BSTATS_ID = 36212;
+
     /** Below this it snows instead. Every vanilla biome without rain is above the maximum. */
     private static final double MIN_RAIN_TEMPERATURE = 0.15;
     private static final double MAX_RAIN_TEMPERATURE = 1.0;
@@ -34,6 +37,7 @@ public class RainGrowth extends JavaPlugin implements Listener {
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        new Metrics(this, BSTATS_ID);
         if (getConfig().getBoolean("check-for-updates", true)) {
             UpdateCheck updates = new UpdateCheck(this, "Axenavi/RainGrowth", "raingrowth.update");
             Bukkit.getPluginManager().registerEvents(updates, this);

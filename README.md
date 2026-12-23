@@ -40,6 +40,10 @@ Edit `plugins/RainGrowth/config.yml`, then restart the server:
 
 On startup, the plugin looks at this repository's latest release page. If there is a newer version, it says so in the console and to players with `raingrowth.update` (operators by default). It never downloads anything.
 
+## Statistics
+
+This plugin uses [bStats](https://bstats.org/plugin/bukkit/RainGrowth/36212) to count anonymously how many servers run it. To turn that off for all your plugins, set `enabled` to `false` in `plugins/bStats/config.yml`.
+
 ## License
 
 [MIT](LICENSE)
