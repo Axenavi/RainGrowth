@@ -31,6 +31,7 @@ public class RainGrowth extends JavaPlugin implements Listener {
     private static final double MAX_RAIN_TEMPERATURE = 1.0;
 
     private final Set<Material> crops = EnumSet.noneOf(Material.class);
+    private UpdateCheck updates;
     private double extraStages;
     private Set<String> disabledWorlds;
 
@@ -38,13 +39,17 @@ public class RainGrowth extends JavaPlugin implements Listener {
     public void onEnable() {
         saveDefaultConfig();
         new Metrics(this, BSTATS_ID);
-        if (getConfig().getBoolean("check-for-updates", true)) {
-            UpdateCheck updates = new UpdateCheck(this, "Axenavi/RainGrowth", "raingrowth.update");
-            Bukkit.getPluginManager().registerEvents(updates, this);
-            updates.start();
-        }
+        updates = new UpdateCheck(this, "Axenavi/RainGrowth", "raingrowth.update");
+        Bukkit.getPluginManager().registerEvents(updates, this);
+        loadSettings();
+        getCommand("raingrowth").setExecutor(new ReloadCommand(this, this::loadSettings));
+        Bukkit.getPluginManager().registerEvents(this, this);
+    }
+
+    private void loadSettings() {
         extraStages = Math.max(0, getConfig().getDouble("growth-multiplier", 1.5) - 1);
         disabledWorlds = new HashSet<>(getConfig().getStringList("disabled-worlds"));
+        crops.clear();
         for (String name : getConfig().getStringList("crops")) {
             Material material = Material.matchMaterial(name);
             if (material != null && material.isBlock() && material.createBlockData() instanceof Ageable) {
@@ -53,7 +58,7 @@ public class RainGrowth extends JavaPlugin implements Listener {
                 getLogger().warning("Not a crop that grows in stages: " + name);
             }
         }
-        Bukkit.getPluginManager().registerEvents(this, this);
+        updates.setEnabled(getConfig().getBoolean("check-for-updates", true));
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)

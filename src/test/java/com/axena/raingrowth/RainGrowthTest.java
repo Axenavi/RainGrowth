@@ -15,7 +15,9 @@ import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
 
 import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -158,5 +160,21 @@ class RainGrowthTest {
     void leavesDisabledWorldsAlone() {
         enable("growth-multiplier: 3.0\ndisabled-worlds: [world]");
         assertEquals(2, grow(1, 2));
+    }
+
+    private void reload(String config) throws IOException {
+        var folder = server.getPluginManager().getPlugin("RainGrowth").getDataFolder().toPath();
+        Files.createDirectories(folder);
+        Files.writeString(folder.resolve("config.yml"), "check-for-updates: false\n" + config);
+        server.dispatchCommand(server.getConsoleSender(), "raingrowth reload");
+    }
+
+    @Test
+    void reloadReplacesTheCropList() throws IOException {
+        enable("growth-multiplier: 3.0", "wheat");
+        reload("growth-multiplier: 4.0\ncrops: [carrots]");
+        assertEquals(2, grow(1, 2));
+        crop = Material.CARROTS;
+        assertEquals(5, grow(1, 2));
     }
 }

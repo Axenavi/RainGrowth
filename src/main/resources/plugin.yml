@@ -5,7 +5,15 @@ api-version: '1.21.4'
 author: Axey
 description: Crops grow faster while it rains on them
 website: https://github.com/Axenavi/RainGrowth
+commands:
+  raingrowth:
+    description: Reload the config
+    usage: /raingrowth reload
+    permission: raingrowth.reload
 permissions:
+  raingrowth.reload:
+    description: Reload the config
+    default: op
   raingrowth.update:
     description: Be told about new versions
     default: op

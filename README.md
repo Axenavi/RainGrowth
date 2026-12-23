@@ -27,7 +27,7 @@ To build and test it yourself, run `mvn package`. The jar is created in `target`
 
 ## Configuration
 
-Edit `plugins/RainGrowth/config.yml`, then restart the server:
+Edit `plugins/RainGrowth/config.yml`, then run `/raingrowth reload`:
 
 | Setting | Default | What it does |
 | --- | --- | --- |
@@ -35,6 +35,12 @@ Edit `plugins/RainGrowth/config.yml`, then restart the server:
 | `crops` | wheat, carrots, potatoes, beetroots, melon and pumpkin stems, sweet berries | Crops that are affected. Only crops that grow in stages work. |
 | `disabled-worlds` | none | Worlds where this is turned off. |
 | `check-for-updates` | `true` | Looks for a newer version when the server starts. |
+
+## Command
+
+| Command | Permission | Default | What it does |
+| --- | --- | --- | --- |
+| `/raingrowth reload` | `raingrowth.reload` | Operators | Applies changes to `config.yml` without a restart. If the file has a mistake, the old settings stay. |
 
 ## Update notices
 
